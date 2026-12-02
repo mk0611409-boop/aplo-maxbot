@@ -10,11 +10,12 @@ const SIGNATURE = "𝑩𝒀 𝑨𝑯𝑴𝑬𝑫";
 async function startBot() {
     const { state, saveCreds } = await useMultiFileAuthState('auth_info');
     
+    // إعداد البوت بدون QR كود (بكود الربط)
     const sock = makeWASocket({ 
         auth: state, 
         printQRInTerminal: false, 
         logger: pino({ level: 'silent' }),
-        browser: Browsers.ubuntu("Chrome")
+        browser: Browsers.ubuntu("Chrome") // محاكاة متصفح حقيقي
     });
 
     if (!sock.authState.creds.registered) {
