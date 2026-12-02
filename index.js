@@ -1,3 +1,4 @@
+const crypto = require('crypto');
 const makeWASocket = require('@whiskeysockets/baileys').default;
 const { useMultiFileAuthState, DisconnectReason, Browsers } = require('@whiskeysockets/baileys');
 const pino = require('pino');
@@ -15,7 +16,7 @@ async function startBot() {
         auth: state, 
         printQRInTerminal: false, 
         logger: pino({ level: 'silent' }),
-        browser: Browsers.ubuntu("Chrome") // محاكاة متصفح حقيقي
+        browser: Browsers.ubuntu("Chrome") 
     });
 
     if (!sock.authState.creds.registered) {
@@ -72,3 +73,6 @@ async function startBot() {
     });
 }
 startBot();
+
+// السطر ده عشان البوت ميقفلش في GitHub Actions
+setInterval(() => {}, 1000);
